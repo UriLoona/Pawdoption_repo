@@ -1,0 +1,20 @@
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="icon" type="image/x-icon" href="{% static 'img/Lunaria-favicon-16x16.ico' %}">
+</head>
+<body>
+
+    {% include 'app/navbar.html' %}
+    {% block content %}
+        <! --pages-->
+    {% endblock content %}
+
+    <script src="{% static 'js/base.js' %}"></script>
+
+</body>
+</html>
