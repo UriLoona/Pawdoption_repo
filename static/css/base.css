@@ -1,3 +1,36 @@
-h1 {
-    color: #4ac1f7;
+body {
+    font-family: "Arial", sans-serif;
 }
+
+h1 {
+    color: #353535;
+}
+
+header {
+    background-color: #f8f8f8;
+    padding: 10px 20px;
+    border-bottom: 2px solid #333; 
+}
+
+header a {
+    color: #da0d0d;
+    text-decoration: none;
+    margin-right: 15px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+}
+
+header a:hover {
+    color: #2bff00;
+    text-decoration: none;
+}
+
+.post-entry a{
+    color: #0077ff;
+    text-decoration: none;
+}
+
+.post-entry a:hover{
+    color: #a200ff;
+}
+
