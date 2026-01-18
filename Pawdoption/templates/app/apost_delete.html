@@ -1,0 +1,16 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="delete-wrapper">
+<h1>Delete</h1>
+    <form action="{% url 'animalpost_delete' object.pk%}" method="post">
+        {% csrf_token %}
+        <p>Are you sure? Do you want to delete "{{object.title}}"</p>
+        <div class="delete-actions">
+        <input type="submit" value="Confirm">
+        <a href="{% url 'animalpost' %}">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock content %}

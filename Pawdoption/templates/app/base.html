@@ -1,0 +1,35 @@
+{% load static %}
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pawdoption</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+    <link rel="icon" type="image/x-icon" href="{% static 'img/Paw_favicon.ico' %}">
+</head>
+<body>
+
+    {% include 'app/navbar.html' %}
+    {% if user.is_authenticated%}
+    <p>Welcome, {{user.username}}</p>
+    <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="logout">Logout</button>
+    </form>
+    {% else %}
+    <p>Log in to access, if not, try to register</p>
+    {% endif %}
+    {% block content %}
+        <! --pages-->
+    {% endblock content %}
+
+    <script src="{% static 'js/base.js' %}"></script>
+
+<!-- before you start the program the superuser account is user: yuri password: 123
+just incase if you wanted to access the admin panel from sqlite and change the manager.
+Additionally the manager account is user: senior_pen pass: serpen26. Thank you for your patience
+have a good day!-->
+
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+<div class="login-wrapper">
+    <h2>LOGIN</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div class="login">
+            <label for="id_username">Username</label>
+            <input type="text" id="id_username" placeholder="Enter username" name="username" required>
+            {% for error in form.username.errors %}
+                <small>Enter correct username</small>
+            {% endfor %}
+
+            <label for="id_password">Password</label>
+            <input type="password" id="id_password" placeholder="Enter password" name="password" required>
+            {% for error in form.password.errors %}
+                <small>Enter correct password</small>
+            {% endfor %}
+        </div>
+        <button type="submit">Log In</button>
+        <a href="{% url 'signup' %}" class="signup-link">Register</a>
+    </form>
+</div>
+{% endblock content %}

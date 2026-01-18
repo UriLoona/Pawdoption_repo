@@ -1,0 +1,46 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="update-wrapper">
+<h1>Edit Post</h1>
+    <form action="{% url 'animalpost_update' object.pk%}" method="post">
+        {% csrf_token %}
+        <div>
+            <label for="id_title">Title:</label>
+            <input type="text" id="id_title" name="title" value="{{ form.title.value }}">
+            {% for error in form.title.errors %}
+                <small style = "color: red">Enter a title</small>
+            {% endfor %}
+        </div>
+        <div>
+            <label for="id_animal">Animal:</label>
+            <select type="text" id="id_animal" name="animal" multiple>
+                {% for animal in animals %}
+                <option value="{{animal.pk}}" {%if animal.pk == form.animal.value %} selected {%endif%}>
+                    {{animal}}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label for="id_description">Other:</label>
+            <textarea type="text" id="id_description" name="description" placeholder="other details...">{{ form.description.value }}</textarea>
+        </div>
+        <div>
+            <label for="id_shelter">Shelter:</label>
+            <select type="text" id="id_shelter" name="shelter" multple>
+                {% for shelter in shelters %}
+                <option value="{{shelter.pk}}" {%if shelter.pk == form.shelter.value %} selected {%endif%}>
+                    {{shelter}}
+                </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="update-actions">
+        <input type="submit" value="Save">
+        <a href="{% url 'animalpost' %}" class="cancel">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock content %}

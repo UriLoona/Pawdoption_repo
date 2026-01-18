@@ -1,0 +1,50 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="detail-wrapper">
+
+    <div class="detail-entry">
+        {% for a in animalpost.animal.all %}
+            <h2>{{ animalpost.title }}</h2>
+
+            <p class="detail-meta">
+                username: {{ animalpost.user }} |
+                created at: {{ animalpost.created_at|date:"M d, Y" }}
+            </p>
+
+            <p>pet type: {{ a.type }}</p>
+            <p>breed: {{ a.breed }}</p>
+        {% endfor %}
+
+        {% for s in animalpost.shelter.all %}
+            <p>shelter: {{ s.name }}</p>
+        {% endfor %}
+
+        <p>
+            details:<br><br>
+            {{ animalpost.description }}
+        </p>
+        <hr>
+
+        <div class="detail-actions">
+            {% if animalpost.is_approved %}
+                {% if user == animalpost.user %}
+                    <a href="{% url 'animalpost_update' animalpost.pk %}">Edit</a>
+                    <a href="{% url 'animalpost_delete' animalpost.pk %}" class="danger">Delete</a>
+                {% endif %}
+            {% else %}
+                {% if user.is_manager %}
+                    <a href="{% url 'animalpost_approve' animalpost.pk %}">Approve</a>
+                    <a href="{% url 'animalpost_update' animalpost.pk %}">Edit</a>
+                    <a href="{% url 'animalpost_delete' animalpost.pk %}" class="danger">Delete</a>
+                {% endif %}
+            {% endif %}
+        </div>
+    </div>
+
+    <br>
+    <a href="{% url 'animalpost' %}" class="secondary">← Return</a>
+
+</div>
+{% endblock content %}
